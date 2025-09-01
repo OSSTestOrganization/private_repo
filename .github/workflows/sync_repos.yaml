@@ -30,9 +30,9 @@ jobs:
     
         runs-on: windows-latest #production-generic-windows-2022-vs17.12
         steps:
-            -name: clone samples repository
-             uses: actions/checkout@v4
-             with:
+            - name: clone samples repository
+              uses: actions/checkout@v4
+              with:
                 repository: OSSTestOrganization/${{solution}}
                 path: main
             
