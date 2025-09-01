@@ -33,7 +33,7 @@ jobs:
             - name: clone samples repository
               uses: actions/checkout@v4
               with:
-                repository: OSSTestOrganization/${{solution}}
+                repository: OSSTestOrganization/${{inputs.solution}}
                 path: main
             
     
