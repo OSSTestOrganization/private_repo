@@ -28,7 +28,7 @@ jobs:
 
     build-and-publish:
     
-        runs-on: production-generic-windows-2022-vs17.12
+        runs-on: windows-latest #production-generic-windows-2022-vs17.12
         steps:
             -name: clone samples repository
              uses: actions/checkout@v4
