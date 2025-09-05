@@ -1,20 +1,20 @@
-name: Sync-Public-Private-Repositories
+name: Sync-Public-Private-Samples-Repositories
 
 on:
   workflow_dispatch:
     inputs:
       solution:
         description: solution to build
-        required: true
+        required: false
         type: choice
         options:
-            -component
-            -Plugin
-            -protocol
-            -private_repo_sol
+        - mipsdk-samples-component
+        - mipsdk-samples-plugin
+        - mipsdk-samples-protocol
+        
     pull_request_id:
         description: pull request to sync
-        required: true
+        required: false
         type: string
     
 permissions:
@@ -28,12 +28,10 @@ jobs:
 
     build-and-publish:
     
-        runs-on: windows-latest #production-generic-windows-2022-vs17.12
+        runs-on: windows-latest
         steps:
-            - name: clone samples repository
-              uses: actions/checkout@v4
-              with:
-                repository: OSSTestOrganization/${{inputs.solution}}
-                path: main
+           
+        - name: checkout samples repository
+          uses: actions/checkout@v4
             
     
